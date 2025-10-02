@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANDAUE CITY COLLEGE - Asset Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="department.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>MANDAUE CITY COLLEGE ASSET FLOW MANAGEMENT SYSTEM</h1>
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=b21f1f&color=fff" alt="User">
+                <span>Admin User</span>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><i class="fas fa-home"></i> <span>Home</span></li>
+                <li class="active"><i class="fas fa-building"></i> <span>Department</span></li>
+                <li><i class="fas fa-hand-holding-usd"></i> <span>Borrow</span></li>
+                <li><i class="fas fa-file-alt"></i> <span>Application</span></li>
+                <li><i class="fas fa-laptop"></i> <span>Borrowed Asset</span></li>
+                <li><i class="fas fa-tools"></i> <span>Under maintenance</span></li>
+                <li><i class="fas fa-ban"></i> <span>Inactive asset</span></li>
+                <li><i class="fas fa-chart-bar"></i> <span>Report</span></li>
+                <li><i class="fas fa-sign-out-alt"></i> <span>Log out</span></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2 class="page-title">Department Assets</h2>
+            
+            <!-- Search and Filter Section -->
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search assets by name, serial number, or department..." aria-label="Search assets">
+                    </div>
+                    
+                    <div class="filter-dropdown">
+                        <select id="departmentFilter" aria-label="Filter by department">
+                            <option value="">All Departments</option>
+                            <option value="technology">School of Technology</option>
+                            <option value="education">School of Education</option>
+                            <option value="business">School of Business</option>
+                            <option value="computer-lab-25">Computer Lab room 25</option>
+                            <option value="computer-lab-22">Computer Lab room 22</option>
+                            <option value="speech-lab">Speech Lab</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-dropdown">
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="maintenance">Under Maintenance</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Assets Table -->
+            <div class="assets-table-container">
+                <table class="assets-table">
+                    <thead>
+                        <tr>
+                            <th>Serial num</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ASSET-2023-001</td>
+                            <td>Dell Optiplex 3070</td>
+                            <td>School of Technology</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn btn-view" aria-label="View asset details">View</button>
+                                <button type="button" class="btn btn-edit" aria-label="Edit asset">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-002</td>
+                            <td>Projector Epson EB-980</td>
+                            <td>Computer Lab room 25</td>
+                            <td><span class="status-badge status-maintenance">Under Maintenance</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn btn-view" aria-label="View asset details">View</button>
+                                <button type="button" class="btn btn-edit" aria-label="Edit asset">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-003</td>
+                            <td>Interactive Whiteboard</td>
+                            <td>School of Education</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn btn-view" aria-label="View asset details">View</button>
+                                <button type="button" class="btn btn-edit" aria-label="Edit asset">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-004</td>
+                            <td>HP LaserJet Printer</td>
+                            <td>School of Business</td>
+                            <td><span class="status-badge status-inactive">Inactive</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn btn-view" aria-label="View asset details">View</button>
+                                <button type="button" class="btn btn-edit" aria-label="Edit asset">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-005</td>
+                            <td>Cisco Network Switch</td>
+                            <td>School of Technology</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn btn-view" aria-label="View asset details">View</button>
+                                <button type="button" class="btn btn-edit" aria-label="Edit asset">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-006</td>
+                            <td>Microphone Set</td>
+                            <td>Speech Lab</td>
+                            <td><span class="status-badge status-maintenance">Under Maintenance</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn btn-view" aria-label="View asset details">View</button>
+                                <button type="button" class="btn btn-edit" aria-label="Edit asset">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-007</td>
+                            <td>Desktop Computer i7</td>
+                            <td>Computer Lab room 22</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn btn-view" aria-label="View asset details">View</button>
+                                <button type="button" class="btn btn-edit" aria-label="Edit asset">Edit</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-008</td>
+                            <td>Document Camera</td>
+                            <td>School of Education</td>
+                            <td><span class="status-badge status-inactive">Inactive</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn btn-view" aria-label="View asset details">View</button>
+                                <button type="button" class="btn btn-edit" aria-label="Edit asset">Edit</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button type="button" aria-label="Previous page">&laquo; Previous</button>
+                    <button type="button" class="active" aria-label="Page 1" aria-current="page">1</button>
+                    <button type="button" aria-label="Page 2">2</button>
+                    <button type="button" aria-label="Page 3">3</button>
+                    <button type="button" aria-label="Next page">Next &raquo;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="department.js"></script>
+</body>
+</html>

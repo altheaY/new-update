@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANDAUE CITY COLLEGE - Borrowed Assets</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 80px 0 20px 0;
+            height: 100vh;
+            position: fixed;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-menu li:hover, .sidebar-menu li.active {
+            background: #1a2a6c;
+        }
+        
+        .sidebar-menu li i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 90px 20px 20px 20px;
+        }
+        
+        .page-title {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            font-size: 24px;
+        }
+        
+        /* Search and Filter Section */
+        .search-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .search-bar {
+            flex: 1;
+            position: relative;
+            min-width: 250px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .search-bar input:focus {
+            border-color: #1a2a6c;
+            outline: none;
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        .filter-dropdown {
+            min-width: 200px;
+        }
+        
+        .filter-dropdown select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        /* Assets Table */
+        .assets-table-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+        
+        .assets-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .assets-table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #1a2a6c;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .assets-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .assets-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-borrowed {
+            background: #ffecb3;
+            color: #f57c00;
+        }
+        
+        .status-overdue {
+            background: #ffcdd2;
+            color: #d32f2f;
+        }
+        
+        .status-returned {
+            background: #e7f6e9;
+            color: #2e7d32;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn-view {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .btn-return {
+            background: #e7f6e9;
+            color: #2e7d32;
+        }
+        
+        .btn-extend {
+            background: #fff8e1;
+            color: #f57c00;
+        }
+        
+        .btn-report {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .pagination button {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .pagination button.active {
+            background: #1a2a6c;
+            color: white;
+            border-color: #1a2a6c;
+        }
+        
+        /* Return Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            color: #1a2a6c;
+            font-size: 20px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .modal-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .modal-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .modal-form input, 
+        .modal-form textarea, 
+        .modal-form select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 80px;
+                padding-top: 70px;
+            }
+            
+            .sidebar-menu li span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 80px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 18px;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 0;
+                overflow: hidden;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .assets-table {
+                min-width: 700px;
+            }
+            
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>MANDAUE CITY COLLEGE ASSET FLOW MANAGEMENT SYSTEM</h1>
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=b21f1f&color=fff" alt="User">
+                <span>Admin User</span>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><i class="fas fa-home"></i> <span>Home</span></li>
+                <li><i class="fas fa-building"></i> <span>Department</span></li>
+                <li><i class="fas fa-hand-holding-usd"></i> <span>Borrow Application</span></li>
+                <li class="active"><i class="fas fa-laptop"></i> <span>Borrowed Asset</span></li>
+                <li><i class="fas fa-tools"></i> <span>Under maintenance</span></li>
+                <li><i class="fas fa-ban"></i> <span>Inactive asset</span></li>
+                <li><i class="fas fa-chart-bar"></i> <span>Report</span></li>
+                <li><i class="fas fa-sign-out-alt"></i> <span>Log out</span></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2 class="page-title">Borrowed Assets</h2>
+            
+            <!-- Search and Filter Section -->
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search borrowed assets...">
+                    </div>
+                    
+                    <div class="filter-dropdown">
+                        <select>
+                            <option value="">All Status</option>
+                            <option value="borrowed">Borrowed</option>
+                            <option value="overdue">Overdue</option>
+                            <option value="returned">Returned</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-dropdown">
+                        <select>
+                            <option value="">All Departments</option>
+                            <option value="technology">School of Technology</option>
+                            <option value="education">School of Education</option>
+                            <option value="business">School of Business</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Assets Table -->
+            <div class="assets-table-container">
+                <table class="assets-table">
+                    <thead>
+                        <tr>
+                            <th>Serial num</th>
+                            <th>Name</th>
+                            <th>Purpose</th>
+                            <th>Borrowed date</th>
+                            <th>Expected date return</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ASSET-2023-001</td>
+                            <td>Dell Optiplex 3070</td>
+                            <td>Classroom instruction</td>
+                            <td>2023-09-01</td>
+                            <td>2023-09-15</td>
+                            <td><span class="status-badge status-borrowed">Borrowed</span></td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view">View</button>
+                                <button class="btn btn-return" onclick="openReturnModal('ASSET-2023-001', 'Dell Optiplex 3070')">Return</button>
+                                <button class="btn btn-extend">Extend</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-002</td>
+                            <td>Projector Epson EB-980</td>
+                            <td>Faculty presentation</td>
+                            <td>2023-09-05</td>
+                            <td>2023-09-12</td>
+                            <td><span class="status-badge status-overdue">Overdue</span></td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view">View</button>
+                                <button class="btn btn-return" onclick="openReturnModal('ASSET-2023-002', 'Projector Epson EB-980')">Return</button>
+                                <button class="btn btn-report">Report</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-003</td>
+                            <td>Interactive Whiteboard</td>
+                            <td>Student workshop</td>
+                            <td>2023-09-10</td>
+                            <td>2023-09-17</td>
+                            <td><span class="status-badge status-borrowed">Borrowed</span></td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view">View</button>
+                                <button class="btn btn-return" onclick="openReturnModal('ASSET-2023-003', 'Interactive Whiteboard')">Return</button>
+                                <button class="btn btn-extend">Extend</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-004</td>
+                            <td>HP LaserJet Printer</td>
+                            <td>Department event</td>
+                            <td>2023-08-28</td>
+                            <td>2023-09-04</td>
+                            <td><span class="status-badge status-returned">Returned</span></td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view">View</button>
+                                <button class="btn btn-return" disabled>Returned</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2023-005</td>
+                            <td>Cisco Network Switch</td>
+                            <td>Lab setup</td>
+                            <td>2023-09-08</td>
+                            <td>2023-09-22</td>
+                            <td><span class="status-badge status-borrowed">Borrowed</span></td>
+                            <td class="action-buttons">
+                                <button class="btn btn-view">View</button>
+                                <button class="btn btn-return" onclick="openReturnModal('ASSET-2023-005', 'Cisco Network Switch')">Return</button>
+                                <button class="btn btn-extend">Extend</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button>&laquo; Previous</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>Next &raquo;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Return Modal -->
+    <div class="modal" id="returnModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Return Asset</h3>
+                <button class="close-modal" onclick="closeReturnModal()">&times;</button>
+            </div>
+            
+            <div class="modal-form">
+                <div class="form-group">
+                    <label for="assetSerial">Serial Number</label>
+                    <input type="text" id="assetSerial" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="assetName">Asset Name</label>
+                    <input type="text" id="assetName" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="returnDate">Return Date</label>
+                    <input type="date" id="returnDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="condition">Asset Condition</label>
+                    <select id="condition">
+                        <option value="">Select Condition</option>
+                        <option value="excellent">Excellent - No issues</option>
+                        <option value="good">Good - Minor wear</option>
+                        <option value="fair">Fair - Some issues noted</option>
+                        <option value="poor">Poor - Requires maintenance</option>
+                        <option value="damaged">Damaged - Needs repair</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Return Notes</label>
+                    <textarea id="notes" placeholder="Add any notes about the return condition"></textarea>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeReturnModal()">Cancel</button>
+                <button class="btn btn-submit" onclick="processReturn()">Confirm Return</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set today's date as default for return date
+        document.getElementById('returnDate').valueAsDate = new Date();
+        
+        // Open return modal
+        function openReturnModal(serial, name) {
+            document.getElementById('assetSerial').value = serial;
+            document.getElementById('assetName').value = name;
+            document.getElementById('returnModal').style.display = 'flex';
+        }
+        
+        // Close return modal
+        function closeReturnModal() {
+            document.getElementById('returnModal').style.display = 'none';
+        }
+        
+        // Process return
+        function processReturn() {
+            const serial = document.getElementById('assetSerial').value;
+            const returnDate = document.getElementById('returnDate').value;
+            const condition = document.getElementById('condition').value;
+            
+            if (!condition) {
+                alert('Please select the asset condition');
+                return;
+            }
+            
+            // In a real application, you would send this data to the server
+            alert(`Asset ${serial} has been returned successfully on ${returnDate} in ${condition} condition.`);
+            closeReturnModal();
+            
+            // Update the UI to show the asset as returned
+            const rows = document.querySelectorAll('.assets-table tbody tr');
+            rows.forEach(row => {
+                if (row.cells[0].textContent === serial) {
+                    row.cells[5].innerHTML = '<span class="status-badge status-returned">Returned</span>';
+                    const actionCell = row.cells[6];
+                    actionCell.innerHTML = '<button class="btn btn-view">View</button><button class="btn btn-return" disabled>Returned</button>';
+                }
+            });
+        }
+        
+        // Search functionality
+        document.querySelector('.search-bar input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.assets-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+        
+        // Filter functionality
+        const statusFilter = document.querySelectorAll('.filter-dropdown select')[0];
+        const departmentFilter = document.querySelectorAll('.filter-dropdown select')[1];
+        
+        statusFilter.addEventListener('change', filterTable);
+        departmentFilter.addEventListener('change', filterTable);
+        
+        function filterTable() {
+            const statusValue = statusFilter.value;
+            const departmentValue = departmentFilter.value;
+            const rows = document.querySelectorAll('.assets-table tbody tr');
+            
+            rows.forEach(row => {
+                const status = row.cells[5].textContent.toLowerCase();
+                const department = row.cells[2].textContent.toLowerCase();
+                
+                const statusMatch = !statusValue || status.includes(statusValue);
+                const departmentMatch = !departmentValue || department.includes(departmentValue);
+                
+                if (statusMatch && departmentMatch) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        // Close modal if clicked outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('returnModal');
+            if (event.target === modal) {
+                closeReturnModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANDAUE CITY COLLEGE - Borrowing Application</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="borrow.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>MANDAUE CITY COLLEGE ASSET FLOW MANAGEMENT SYSTEM</h1>
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=b21f1f&color=fff" alt="User">
+                <span>Admin User</span>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><i class="fas fa-home"></i> <span>Home</span></li>
+                <li><i class="fas fa-building"></i> <span>Department</span></li>
+                <li class="active"><i class="fas fa-hand-holding-usd"></i> <span>Borrow</span></li>
+                <li><i class="fas fa-file-alt"></i> <span>Application</span></li>
+                <li><i class="fas fa-laptop"></i> <span>Borrowed Asset</span></li>
+                <li><i class="fas fa-tools"></i> <span>Under maintenance</span></li>
+                <li><i class="fas fa-ban"></i> <span>Inactive asset</span></li>
+                <li><i class="fas fa-chart-bar"></i> <span>Report</span></li>
+                <li><i class="fas fa-sign-out-alt"></i> <span>Log out</span></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2 class="page-title">Borrowing Application</h2>
+            
+            <!-- Asset Search Section -->
+            <div class="asset-search">
+                <div class="search-header">
+                    <div class="search-title">Search Asset</div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Enter asset name or serial number...">
+                        <button><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Borrow Form -->
+            <div class="borrow-form-container">
+                <h3 class="form-title">Borrow Information</h3>
+                
+                <div class="form-grid">
+                    <!-- Left Column -->
+                    <div class="form-column">
+                        <div class="form-section">
+                            <h4 class="form-section-title">Borrower Information</h4>
+                            
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" placeholder="Enter borrower's name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department">
+                                    <option value="">Select Department</option>
+                                    <option value="technology">School of Technology</option>
+                                    <option value="education">School of Education</option>
+                                    <option value="business">School of Business</option>
+                                    <option value="computer-lab-25">Computer Lab room 25</option>
+                                    <option value="computer-lab-22">Computer Lab room 22</option>
+                                    <option value="speech-lab">Speech Lab</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact">Contact Information</label>
+                                <input type="text" id="contact" placeholder="Phone number or email">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column -->
+                    <div class="form-column">
+                        <div class="form-section">
+                            <h4 class="form-section-title">Asset Information</h4>
+                            
+                            <div class="form-group">
+                                <label for="asset-name">Description of asset or asset name</label>
+                                <input type="text" id="asset-name" placeholder="Enter asset name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="serial-number">Asset serial number</label>
+                                <input type="text" id="serial-number" placeholder="Enter serial number">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department-tag">Department tag</label>
+                                <input type="text" id="department-tag" placeholder="Enter department tag">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Full Width Section -->
+                <div class="form-section">
+                    <h4 class="form-section-title">Borrowing Details</h4>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="purpose">Purpose of use</label>
+                            <textarea id="purpose" placeholder="Describe the purpose for borrowing this asset"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Location of use</label>
+                            <input type="text" id="location" placeholder="Where will the asset be used?">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="borrow-date">Date borrowed</label>
+                            <input type="date" id="borrow-date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="return-date">Expected return date</label>
+                            <input type="date" id="return-date">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button class="btn btn-cancel">Cancel</button>
+                    <button class="btn btn-submit">Submit Application</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="borrow.js"></script>
+</body>
+</html>

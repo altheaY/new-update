@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANDAUE CITY COLLEGE - Departments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/asset-dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <img src="../img/mcc.png" alt="Mandaue City College Logo" class="logo">
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item" onclick="window.location.href='dashboard.html'">
+                        <span>Home</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='asset-dashboard.html'">
+                        <span>Asset</span>
+                    </li>
+                    <li class="nav-item active">
+                        <span>Department</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='borrow-application.html'">
+                        <span>Borrow Application</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='borrowed-assets.html'">
+                        <span>Borrowed Asset</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='maintenance.html'">
+                        <span>Under maintenance</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='inactive-assets.html'">
+                        <span>Inactive asset</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='reports.html'">
+                        <span>Report</span>
+                    </li>
+                </ul>
+                
+                <div class="logout-section">
+                    <div class="nav-item logout" onclick="window.location.href='../index.html'">
+                        <span>Log out</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>MANDAUE CITY COLLEGE ASSET FLOW MANAGEMENT SYSTEM</h1>
+            </div>
+            
+            <!-- Search and Filter Section -->
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search by department..." aria-label="Search departments">
+                    </div>
+                    
+                    <div class="filter-dropdown">
+                        <select id="departmentFilter" aria-label="Filter by department">
+                            <option value="">All Departments</option>
+                            <option value="technology">School of Technology</option>
+                            <option value="business">School of Business</option>
+                            <option value="education">School of Education</option>
+                            <option value="faculty">Faculty</option>
+                            <option value="clinic">Clinic</option>
+                            <option value="library">Library</option>
+                            <option value="registrar">Registrar</option>
+                            <option value="saso">Saso</option>
+                            <option value="cashier">Cashier</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-dropdown">
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="maintenance">Under Maintenance</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary" type="button">
+                        <i class="fas fa-plus"></i> Add Asset
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Assets Table -->
+            <div class="assets-table-container">
+                <table class="assets-table">
+                    <tbody>
+                        <tr>
+                            <td>School of Technology</td>
+                        </tr>
+                        <tr>
+                            <td>School of Business</td>
+                        </tr>
+                        <tr>
+                            <td>School of Education</td>
+                        </tr>
+                        <tr>
+                            <td>Faculty</td>
+                        </tr>
+                        <tr>
+                            <td>Clinic</td>
+                        </tr>
+                        <tr>
+                            <td>Library</td>
+                        </tr>
+                        <tr>
+                            <td>Registrar</td>
+                        </tr>
+                        <tr>
+                            <td>Saso</td>
+                        </tr>
+                        <tr>
+                            <td>Cashier</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button type="button">Previous</button>
+                <button type="button" class="active">1</button>
+                <button type="button">2</button>
+                <button type="button">3</button>
+                <button type="button">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="Department dashboard/department.js"></script>
+</body>
+</html>

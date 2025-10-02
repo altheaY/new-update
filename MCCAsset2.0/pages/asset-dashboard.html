@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANDAUE CITY COLLEGE - Asset Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/asset-dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <img src="../img/mcc.png" alt="Mandaue City College Logo" class="logo">
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item" onclick="window.location.href='dashboard.html'">
+                        <span>Home</span>
+                    </li>
+                    <li class="nav-item active">
+                        <span>Asset</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='departments.html'">
+                        <span>Department</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='borrow-application.html'">
+                        <span>Borrow Application</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='borrowed-assets.html'">
+                        <span>Borrowed Asset</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='maintenance.html'">
+                        <span>Under maintenance</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='inactive-assets.html'">
+                        <span>Inactive asset</span>
+                    </li>
+                    <li class="nav-item" onclick="window.location.href='reports.html'">
+                        <span>Report</span>
+                    </li>
+                </ul>
+                
+                <div class="logout-section">
+                    <div class="nav-item logout" onclick="window.location.href='../index.html'">
+                        <span>Log out</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>MANDAUE CITY COLLEGE ASSET FLOW MANAGEMENT SYSTEM</h1>
+            </div>
+            <button class="search-btn" onclick="toggleSearch()">
+                <i class="fas fa-search"></i> Search Assets
+            </button>
+            
+            <!-- Search Section -->
+            <div class="search-section" id="searchSection" style="display: none;">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search by serial number, name, department..." class="search-input">
+                    <select id="departmentFilter" class="filter-select">
+                        <option value="">All Departments</option>
+                        <option value="technology">School of Technology</option>
+                        <option value="education">School of Education</option>
+                        <option value="business">School of Business</option>
+                        <option value="computer-lab-25">Computer Lab room 25</option>
+                        <option value="computer-lab-22">Computer Lab room 22</option>
+                        <option value="speech-lab">Speech Lab</option>
+                    </select>
+                    <select id="statusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="borrowed">Borrowed</option>
+                        <option value="maintenance">Under Maintenance</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                    <button class="clear-btn" onclick="clearFilters()">Clear</button>
+                </div>
+            </div>
+            
+            <!-- Asset Table -->
+            <div class="table-container">
+                <table class="asset-table">
+                    <thead>
+                        <tr>
+                            <th>Serial num</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Transaction history</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ASSET-2024-001</td>
+                            <td>Dell Optiplex 3070 Desktop</td>
+                            <td>School of Technology</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td><button class="history-btn" onclick="viewHistory('ASSET-2024-001')">View History</button></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewAsset('ASSET-2024-001')">View</button>
+                                <button class="action-btn add" onclick="addAsset()">Add</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2024-002</td>
+                            <td>Epson Projector EB-980W</td>
+                            <td>Computer Lab room 25</td>
+                            <td><span class="status-badge maintenance">Under Maintenance</span></td>
+                            <td><button class="history-btn" onclick="viewHistory('ASSET-2024-002')">View History</button></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewAsset('ASSET-2024-002')">View</button>
+                                <button class="action-btn add" onclick="addAsset()">Add</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2024-003</td>
+                            <td>HP Laptop ProBook 450 G8</td>
+                            <td>School of Education</td>
+                            <td><span class="status-badge borrowed">Borrowed</span></td>
+                            <td><button class="history-btn" onclick="viewHistory('ASSET-2024-003')">View History</button></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewAsset('ASSET-2024-003')">View</button>
+                                <button class="action-btn add" onclick="addAsset()">Add</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2024-004</td>
+                            <td>Canon Camera EOS 80D</td>
+                            <td>School of Business</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td><button class="history-btn" onclick="viewHistory('ASSET-2024-004')">View History</button></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewAsset('ASSET-2024-004')">View</button>
+                                <button class="action-btn add" onclick="addAsset()">Add</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2024-005</td>
+                            <td>Yamaha Audio System</td>
+                            <td>Speech Lab</td>
+                            <td><span class="status-badge inactive">Inactive</span></td>
+                            <td><button class="history-btn" onclick="viewHistory('ASSET-2024-005')">View History</button></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewAsset('ASSET-2024-005')">View</button>
+                                <button class="action-btn add" onclick="addAsset()">Add</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2024-006</td>
+                            <td>Smart TV Samsung 55"</td>
+                            <td>Computer Lab room 22</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td><button class="history-btn" onclick="viewHistory('ASSET-2024-006')">View History</button></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewAsset('ASSET-2024-006')">View</button>
+                                <button class="action-btn add" onclick="addAsset()">Add</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2024-007</td>
+                            <td>Printer HP LaserJet Pro</td>
+                            <td>School of Technology</td>
+                            <td><span class="status-badge borrowed">Borrowed</span></td>
+                            <td><button class="history-btn" onclick="viewHistory('ASSET-2024-007')">View History</button></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewAsset('ASSET-2024-007')">View</button>
+                                <button class="action-btn add" onclick="addAsset()">Add</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>ASSET-2024-008</td>
+                            <td>Whiteboard Interactive 75"</td>
+                            <td>School of Education</td>
+                            <td><span class="status-badge active">Active</span></td>
+                            <td><button class="history-btn" onclick="viewHistory('ASSET-2024-008')">View History</button></td>
+                            <td>
+                                <button class="action-btn view" onclick="viewAsset('ASSET-2024-008')">View</button>
+                                <button class="action-btn add" onclick="addAsset()">Add</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/asset-dashboard.js"></script>
+</body>
+</html>
